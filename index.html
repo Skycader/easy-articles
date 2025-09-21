@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+</head>
+<body>
+
+  <ul class="container" id="root">
+
+  </ul>
+  <script>
+
+    const articles  = [
+      {
+        title: 'Typescript version 5.0 is out',
+        content: 'Bluh bluh bluh'
+      },
+      {
+        title: 'Typescript version 6.0 is out',
+        content: 'Bluh bluh bluh'
+      },
+      {
+        title: 'Typescript version 7.0 is out',
+        content: 'Bluh bluh bluh'
+      }
+    ];
+
+    const renderArticle = (parent, title, content) => {
+      const element = document.createElement('div')
+      element.innerHTML = 
+      `
+      <details>
+        <summary>${title}</summary>
+        ${content}
+      </details>
+      `
+      parent.append(element)
+
+    }
+
+    articles.forEach(article => renderArticle(root,article.title, article.content))
+
+  </script>
+
+</body>
+</html>
